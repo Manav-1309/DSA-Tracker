@@ -50,16 +50,10 @@ body {
   padding-inline: var(--gutter);
 }
 .masthead-inner { display: flex; align-items: center; gap: 0.75rem; min-height: 4rem; }
-.brand-mark {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.5rem;
-  color: var(--accent);
-  background: var(--accent-surface);
-}
-.brand-name { font-size: 0.9375rem; font-weight: 650; }
+.brand-lockup, .brand-symbol { display: block; height: auto; }
+.tracker-brand .brand-lockup { width: 11.25rem; }
+.tracker-brand .brand-symbol { display: none; width: 2rem; }
+.login-panel .brand-lockup { width: min(100%, 15.625rem); }
 .tracker-brand, .tracker-nav, .tracker-nav-link { display: flex; align-items: center; gap: .5rem; }
 .tracker-brand { flex-shrink: 0; }
 .tracker-nav { margin-inline-start: auto; }
@@ -391,7 +385,8 @@ body {
 }
 @media (max-width: 360px) {
   .tracker-nav { gap: .15rem; }
-  .tracker-brand .brand-name { display: none; }
+  .tracker-brand .brand-lockup { display: none; }
+  .tracker-brand .brand-symbol { display: block; }
   .problem-actions { grid-template-columns: 4.3rem 6.35rem; }
 }
 @media (prefers-reduced-motion: reduce) { .meter-face::before { transition: none; } }

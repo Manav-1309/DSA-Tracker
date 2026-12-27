@@ -8,6 +8,8 @@ import { ProgressDashboard } from "./dashboard/progress-dashboard";
 import type { Problem } from "./problem-links";
 import { ProblemSheet } from "./problem-sheet";
 import { TrackerHeader } from "./tracker-header";
+import { useProgressSaving } from "./use-progress-saving";
+import "./constellation.css";
 
 export function TrackerWorkspace({ userId, problems, initialProgress, children }: {
   userId: string;
@@ -18,13 +20,16 @@ export function TrackerWorkspace({ userId, problems, initialProgress, children }
   const pathname = usePathname();
   const params = useSearchParams();
   const dashboard = pathname === "/dashboard";
-  const topic = params.get("topic");
+  const requestedTopic = params.get("topic");
+  const topic = problems.some((row) => row.topic === requestedTopic) ? requestedTopic ?? undefined : undefined;
   const difficulty = params.get("difficulty");
   const heading = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
   const [progress, setProgress] = useState<ProgressByProblem>(() =>
     Object.fromEntries((initialProgress ?? []).map((row) => [row.problem_id, row])),
   );
+
+  const saving = useProgressSaving(userId, progress, setProgress);
 
   function navigate(path: string) {
     if (path === window.location.pathname + window.location.search) return;
@@ -42,10 +47,12 @@ export function TrackerWorkspace({ userId, problems, initialProgress, children }
   return (
     <>
       <TrackerHeader dashboard={dashboard} navigate={navigate} />
-      <main className="workspace" id="tracker-main">
+      <main className={dashboard ? "workspace galaxy-workspace" : "workspace sheet-workspace"} id="tracker-main">
+        {!dashboard && <p className="sheet-device-message">Open DSA Tracker on a laptop or desktop</p>}
         <header className="sheet-heading">
-          <h1 ref={heading} tabIndex={-1}>{dashboard ? "Progress dashboard" : "Problem sheet"}</h1>
-          {!dashboard && <p>{problems.length} problems across {new Set(problems.map(({ topic }) => topic)).size} topics</p>}
+          <h1 ref={heading} tabIndex={-1}>{dashboard ? "Your galaxy" : "Problem sheet"}</h1>
+          <p>{dashboard ? "Each star is a problem. Solving it lights up." :
+            `${problems.length} problems across ${new Set(problems.map(({ topic }) => topic)).size} topics`}</p>
         </header>
         {params.get("error") === "signout" && <p className="save-error" role="alert">Couldn’t sign out. Try again.</p>}
         {!initialProgress ? (
@@ -56,12 +63,12 @@ export function TrackerWorkspace({ userId, problems, initialProgress, children }
         ) : (
           <>
             <div hidden={dashboard}>
-              <ProblemSheet userId={userId} problems={problems} progress={progress} setProgress={setProgress}
-                topicFilter={problems.some((row) => row.topic === topic) ? topic ?? undefined : undefined}
-                difficultyFilter={problems.some((row) => row.difficulty === difficulty) ? difficulty ?? undefined : undefined} />
+              <ProblemSheet problems={problems} progress={progress} saving={saving}
+                topicFilter={dashboard ? undefined : topic}
+                onOpenGalaxy={(name) => navigate("/dashboard?" + new URLSearchParams({ topic: name }))}
+                difficultyFilter={!dashboard && problems.some((row) => row.difficulty === difficulty) ? difficulty ?? undefined : undefined} />
             </div>
-            {dashboard && <ProgressDashboard problems={problems}
-              rows={Object.values(progress).filter((row): row is Progress => row !== undefined)} navigate={navigate} />}
+            {dashboard && <ProgressDashboard key={topic} initialTopic={topic} problems={problems} progress={progress} saving={saving} navigate={navigate} />}
           </>
         )}
         {children}

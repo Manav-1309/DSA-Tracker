@@ -1,7 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { FiTerminal } from "react-icons/fi";
+import Image from "next/image";
+import brandIcon from "./icon.svg";
+import brandWordmark from "./brand-wordmark.svg";
 import { SiLeetcode } from "react-icons/si";
 import { Button } from "@astryxdesign/core/Button";
 import { signOut } from "./progress-actions";
@@ -15,8 +17,8 @@ export function TrackerHeader({ dashboard, navigate }: { dashboard: boolean; nav
         <div className="masthead-inner">
           <Link href="/" onNavigate={(event) => { event.preventDefault(); navigate("/"); }}
             className="tracker-brand" aria-label="DSA Tracker problem sheet">
-            <span className="brand-mark" aria-hidden="true"><FiTerminal /></span>
-            <span className="brand-name">DSA Tracker</span>
+            <Image className="brand-lockup" src={brandWordmark} alt="" sizes="180px" />
+            <Image className="brand-symbol" src={brandIcon} alt="" sizes="32px" />
           </Link>
           <nav className="tracker-nav" aria-label="Tracker navigation">
             <a className="tracker-nav-link potd-link" href="/potd" target="_blank" rel="noopener noreferrer"

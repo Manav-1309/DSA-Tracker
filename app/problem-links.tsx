@@ -7,17 +7,21 @@ import { problemResources } from "@/lib/problem-resources";
 
 export type Problem = (typeof problems)[number];
 
-export function ProblemLinks({ problem }: { problem: Problem }) {
+export function ProblemLinks({ problem, showProvider = false }: { problem: Problem; showProvider?: boolean }) {
   const { practice, solution } = problemResources(problem);
   const { title } = problem;
+
+  const practiceIcon = practice?.provider === "LeetCode" ? <SiLeetcode aria-hidden="true" /> : <FiExternalLink aria-hidden="true" />;
+  const qualifier = practice?.similar && <span className="qualifier">Similar</span>;
 
   return (
     <section className="problem-links">
       {practice && (
         <Link className="resource practice-link" href={practice.href} target="_blank" rel="noopener noreferrer"
           label={`Practice ${title} on ${practice.provider}${practice.similar ? " (similar problem)" : ""}`}>
-          {practice.provider === "LeetCode" ? <SiLeetcode aria-hidden="true" /> : <FiExternalLink aria-hidden="true" />}
-          {practice.similar && <span className="qualifier">Similar</span>}
+          {showProvider ? <span className="practice-content">
+            {practiceIcon}<span className="practice-provider">{practice.provider}</span>{qualifier}
+          </span> : <>{practiceIcon}{qualifier}</>}
         </Link>
       )}
       {solution ? (

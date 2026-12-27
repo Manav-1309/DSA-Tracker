@@ -80,3 +80,28 @@
 
 - Inspected the recording and reproduced the failure with normal motion enabled. The reduced-motion test had skipped the code that failed. GSAP callbacks registered in an outer context created a cycle with the media context and caused a stack overflow during cleanup.
 - Kept the callbacks and their cleanup in one media context. Playwright verified three animated round trips with card tilt active, a single document load, and the original search and unsaved note intact. Removed the temporary sample-data test page.
+
+## Revised Phase 4 — dashboard galaxy
+
+- Audited the dataset without editing it. The original 269 entries plus 64 additions from LeetCode Top Interview 150 give 333 problems. The other 86 study-plan entries matched existing rows. There are no repeated IDs or repeated exact/equivalent LeetCode destinations. Nineteen shared LeetCode destinations involve links marked Similar. The two Number of Islands variants explicitly use four- and eight-direction connectivity.
+- Published the pre-galaxy baseline to `Manav-1309/DSA-Tracker` at `eb4eeef` through the authenticated GitHub connector. The CLI credential belonged to another account. Verified the published history contains no `.env*` files or matches for the scanned private-key, GitHub, Google, Supabase, and JWT credential patterns. The setup template is `env.example` with blank values.
+- Rebuilt the dashboard around a lazy WebGL galaxy with 17 topic clusters and 333 instanced problem stars. Added spiral dust, a gold core, difficulty-colored glow, orbit and zoom, cluster counts, fly-in rings, star details, keyboard topic navigation, and a picker that focuses the chosen star. Shared progress saving between views. Kept the solved wheel and heatmap below the stats, topic, and streak panels.
+- Compared the 1600 × 1000 browser screenshots with `concept_A2_galaxy.jpg` and `preview_galaxy.mp4`. The overview follows the reference's dark palette, glowing core, and three-card row. The close-up follows the video’s rings and problem tooltip. Kept the existing profile navigation and added the keyboard topic selector. Screenshots in `.playwright/galaxy-overview.png` and `.playwright/galaxy-star.png` use 86 simulated solves.
+- Playwright verified topic and star hover and click, Escape, keyboard topic selection, the picker, progress controls and links, the narrow-screen gate, reduced motion, and three round trips with a single document load and the sheet’s search and note draft intact. The temporary fixture was removed. This browser pass used sample progress without writing to Supabase.
+- Phase 5 is pending the user's OK. Use `tracker_2_constellation_bar.jpg` for the tracker page. The user superseded the earlier Tracker 1 reference and excluded Tracker 3.
+- Final verification passed: lint, all nine tests, and the production build. Phase 4 is a local checkpoint and is pending review.
+
+## Revised Phase 5 — tracker constellation bar
+
+- The user verified the revised dashboard locally and approved Phase 5 using `tracker_2_constellation_bar.jpg`.
+- Replaced the sidebar with a static 2D constellation strip for all 17 topics. Added a slim solved summary and kept Pick for me on the tracker. Matched the dashboard's dark palette across the topic navigation, controls, rows, and notes.
+- Kept one practice destination and the existing solution links per problem. The compact rows align difficulty, resources, solved and revision controls, and notes. Topic selection can open the matching cluster in the galaxy.
+- Playwright reached all 333 problem IDs and verified topic selection, all filters, the tracker picker, note draft and search persistence through navigation, the NeetCode practice label, and the desktop-only screen. The browser preview used sample progress and did not save to Supabase. Screenshot: `.playwright/tracker-constellation-local.png`.
+- Phase 5 is ready for local review. Push and deployment are pending separate authorization.
+- Final checks passed: production build, lint, all nine tests, and Hallmark static checks. Playwright supplied the rendered browser check.
+
+## Phase 5 publication and brand update
+
+- The user verified Phase 5 locally and authorized publication to `Manav-1309/DSA-Tracker`.
+- Replaced the old terminal mark with the supplied constellation logo and wordmark on the tracker, dashboard, sign-in page, and browser icon.
+- Publication covers the verified dashboard and tracker changes. Deployment remains pending the user's approval.

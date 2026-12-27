@@ -1,0 +1,244 @@
+/* Hallmark v2.0.0 | shape: app screen | theme: Tracker 2 constellation bar | signature: zigzag topic clusters */
+/* critique: keep the starfield behind the topic navigation and give titles the widest column. */
+:root {
+  --sheet-theme-canvas: #0c0d1c;
+  --sheet-theme-surface: #12152b;
+  --sheet-theme-surface-hover: #1b2140;
+  --sheet-theme-line: #303651;
+  --sheet-theme-control-line: #3d4667;
+  --sheet-theme-ink: #edf0ff;
+  --sheet-theme-muted: #aeb8da;
+  --sheet-theme-accent: #ffc524;
+  --sheet-theme-accent-surface: #302714;
+  --sheet-theme-easy: #55d8c4;
+  --sheet-theme-medium: #ffc524;
+  --sheet-theme-hard: #ff867e;
+  --sheet-header: #0c0e1cde;
+  --sheet-row: #111429f5;
+  --sheet-hover: #1a2140;
+  --sheet-field: #151a31;
+  --sheet-star: #aebcff55;
+  --sheet-star-muted: #819aff31;
+  --sheet-nebula: #262753;
+  --sheet-pick-ink: #261a00;
+  --sheet-trace: #687bab78;
+  --sheet-dust-blue: #759cfc3d;
+  --sheet-dust-violet: #ad90fb40;
+  --sheet-dust-teal: #79dbe83b;
+  --sheet-glow: #54d8c47a;
+}
+body:has(.sheet-workspace) {
+  --canvas: var(--sheet-theme-canvas);
+  --surface: var(--sheet-theme-surface);
+  --surface-hover: var(--sheet-theme-surface-hover);
+  --line: var(--sheet-theme-line);
+  --control-line: var(--sheet-theme-control-line);
+  --ink: var(--sheet-theme-ink);
+  --muted: var(--sheet-theme-muted);
+  --accent: var(--sheet-theme-accent);
+  --accent-surface: var(--sheet-theme-accent-surface);
+  --easy: var(--sheet-theme-easy);
+  --medium: var(--sheet-theme-medium);
+  --hard: var(--sheet-theme-hard);
+  background:
+    radial-gradient(ellipse at 50% 9rem, var(--sheet-nebula), transparent 36rem),
+    radial-gradient(1px 1px at 19px 37px, var(--sheet-star), transparent) 0 0 / 157px 179px,
+    radial-gradient(1px 1px at 47px 53px, var(--sheet-star-muted), transparent) 0 0 / 101px 113px,
+    radial-gradient(1px 1px at 41px 87px, var(--sheet-star), transparent) 0 0 / 209px 233px,
+    var(--canvas);
+}
+body:has(.sheet-workspace) .masthead { background: var(--sheet-header); }
+body:has(.sheet-workspace) .masthead-inner,
+.sheet-workspace {
+  --gutter: clamp(1.4rem, 3.8vw, 4rem);
+  --measure: 94rem;
+}
+.sheet-workspace {
+  padding-top: 1.25rem;
+  --row-cols: 1.85rem minmax(0, 1fr) 3.55rem 9.1rem 15.8rem;
+}
+.sheet-workspace .sheet-heading {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.28rem 0.85rem;
+  margin-bottom: 0.7rem;
+}
+.sheet-workspace .sheet-heading h1 { font-size: 1.6rem; text-wrap: balance; }
+.sheet-workspace .sheet-heading p { margin: 0; font-size: 0.8rem; }
+
+.constellation-banner { position: relative; container-type: inline-size; isolation: isolate; }
+.constellation-dust { position: absolute; inset: 0; overflow: clip; z-index: -1; pointer-events: none; }
+.constellation-dust i {
+  --dust-color: var(--sheet-dust-blue);
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+}
+.constellation-dust i:nth-child(2) { --dust-color: var(--sheet-dust-violet); }
+.constellation-dust i:nth-child(3) { --dust-color: var(--sheet-dust-teal); width: 1px; height: 1px; }
+.constellation { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--control-line) transparent; }
+.constellation-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(4.4rem, 1fr);
+  min-width: 100%;
+  width: max-content;
+  padding: 0.55rem 0.18rem 0.85rem;
+}
+.constellation-track li { position: relative; min-width: 0; }
+.constellation-track li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  top: 2rem;
+  left: 50%;
+  width: 100%;
+  height: 3.05rem;
+  background: linear-gradient(to bottom left, transparent calc(50% - 0.6px), var(--sheet-trace) 50%, transparent calc(50% + 0.6px));
+}
+.constellation-track li:nth-child(even)::after {
+  background: linear-gradient(to top left, transparent calc(50% - 0.6px), var(--sheet-trace) 50%, transparent calc(50% + 0.6px));
+}
+.constellation-topic {
+  --star-color: hsl(var(--cluster-hue) 89% 75%);
+  --star-lit: hsl(var(--cluster-hue) 94% 79%);
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  width: 100%;
+  min-height: 6.25rem;
+  border-radius: 0.6rem;
+  color: var(--ink);
+  cursor: pointer;
+}
+.constellation-track li:nth-child(even) { padding-top: 3.05rem; }
+.constellation-cluster {
+  display: block;
+  position: relative;
+  width: 4rem;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--star-color) 16%, transparent), transparent 70%);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+.constellation-topic[aria-pressed="true"] .constellation-cluster {
+  border-color: var(--accent);
+  box-shadow: 0 0 1rem color-mix(in srgb, var(--accent) 22%, transparent);
+}
+.constellation-topic:hover .constellation-cluster { box-shadow: 0 0 0.85rem var(--star-color); }
+.constellation-cluster i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--star-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--star-color);
+  opacity: 0.47;
+  transform: translate(calc(var(--star-x) - 50%), calc(var(--star-y) - 50%));
+}
+.constellation-cluster i[data-lit="true"] {
+  opacity: 1;
+  background: var(--star-lit);
+  box-shadow: 0 0 0.48rem var(--star-color);
+}
+.constellation-label {
+  font-size: 0.69rem;
+  line-height: 1.16;
+  padding-inline: 0.13rem;
+  overflow-wrap: break-word;
+}
+.constellation-count { margin-top: 0.1rem; color: var(--muted); font-size: 0.71rem; font-variant-numeric: tabular-nums; }
+.constellation-track { isolation: isolate; }
+@media (width >= 1400px) { .constellation-track { width: 100%; } }
+
+.sheet-workspace .sheet-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1.15rem;
+  min-height: 4.2rem;
+  margin-block: 0.4rem 0.85rem;
+  padding: 0.55rem 0.95rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.sheet-summary-total { white-space: nowrap; }
+.sheet-workspace .sheet-summary-total strong { color: var(--ink); font-size: 1.75rem; line-height: 1; }
+.sheet-summary-levels { display: flex; gap: 0.75rem; font-size: 0.78rem; white-space: nowrap; }
+.sheet-summary-levels li { color: var(--level-color); }
+.sheet-workspace .sheet-pick-result { min-width: 0; margin-left: auto; text-align: end; color: var(--muted); font-size: 0.76rem; }
+.sheet-pick { flex: none; white-space: nowrap; }
+.sheet-workspace .sheet-pick,
+.sheet-workspace .sheet-pick:hover { background: var(--accent); color: var(--sheet-pick-ink); }
+.sheet-workspace .sheet-pick:hover { filter: brightness(1.12); }
+.sheet-workspace .sheet-pick:active { filter: brightness(0.92); }
+.sheet-workspace :is(button:disabled, button[aria-disabled="true"]) { color: var(--muted); cursor: default; }
+.sheet-workspace .toolbar { background: transparent; border: 0; padding: 0; grid-template-columns: minmax(0, 3fr) repeat(3, minmax(0, 1fr)); }
+.sheet-workspace .toolbar :is(.astryx-text-input, .astryx-selector),
+.sheet-workspace .note-editor :is(textarea, .astryx-text-area) {
+  background: var(--sheet-field);
+  border-color: var(--control-line);
+  color: var(--ink);
+}
+.sheet-workspace .toolbar [role="combobox"] { color: var(--ink); }
+.sheet-workspace .toolbar input { color: var(--ink); font-size: 0.875rem; }
+.sheet-workspace .toolbar input::placeholder { color: var(--muted); opacity: 1; }
+.sheet-workspace .results-heading { min-height: 2.9rem; }
+.sheet-result-actions { display: flex; gap: 0.25rem; }
+.sheet-workspace .topic-section .astryx-collapsible-trigger { min-height: 3.15rem; }
+.sheet-workspace .problem-list { background: var(--sheet-row); }
+.sheet-workspace .problem-row {
+  grid-template-columns: var(--row-cols);
+  min-height: 3.25rem;
+  gap: 0.4rem;
+  padding: 0.36rem 0.9rem;
+  transition: background-color 150ms ease;
+}
+.sheet-workspace .problem-row:hover,
+.sheet-workspace .problem-row:focus-within { background: var(--sheet-hover); }
+.sheet-workspace .problem-row[data-picked="true"] { background: var(--sheet-hover); }
+.sheet-workspace .problem-row[data-solved="true"] .problem-order {
+  color: var(--easy);
+  text-shadow: 0 0 0.6rem var(--sheet-glow);
+}
+.sheet-workspace .problem-description h3 { font-size: 0.86rem; }
+.sheet-workspace .problem-sources { gap: 0.2rem; margin-top: 0.08rem; }
+.sheet-workspace .problem-sources .astryx-badge { color: var(--muted); background: var(--surface-hover); font-size: 0.61rem; }
+.sheet-workspace .problem-note { margin-top: 0.08rem; }
+.sheet-workspace .difficulty { color: var(--level-color); font-weight: 550; }
+.sheet-workspace .problem-links { grid-template-columns: minmax(0, 6.9rem) 2rem; }
+.sheet-workspace .problem-links .resource { min-width: 0; min-height: 2rem; color: var(--muted); }
+.sheet-workspace .problem-links .practice-link { flex-direction: row; flex-wrap: wrap; justify-content: start; gap: 0.08rem 0.25rem; font-size: 0.67rem; }
+.sheet-workspace .practice-content { display: flex; flex-wrap: wrap; align-items: center; gap: 0.04rem 0.26rem; }
+.sheet-workspace .problem-links .practice-provider { white-space: nowrap; }
+.sheet-workspace .problem-links .qualifier { font-size: 0.6rem; }
+.sheet-workspace .problem-actions {
+  display: grid;
+  grid-template-columns: 4.05rem 5.65rem max-content;
+  gap: 0.35rem;
+  grid-column: auto;
+}
+.sheet-workspace .problem-actions :is(label, button) { white-space: nowrap; font-size: 0.75rem; }
+.sheet-workspace .problem-actions .astryx-switch[data-checked="checked"] { background: var(--easy); }
+.sheet-workspace .problem-actions :has(input[type="checkbox"]:checked) > .astryx-checkbox-indicator {
+  box-shadow: 0 0 0.55rem var(--sheet-glow);
+}
+.sheet-workspace .problem-actions :is([class*="checkbox"], [class*="switch"]) { accent-color: var(--easy); }
+.sheet-workspace .note-editor { grid-column: 2 / -1; }
+
+.sheet-device-message { display: none; }
+@media (width < 900px), ((hover: none) and (pointer: coarse)) {
+  body:has(.sheet-workspace) :is(.masthead, .skip-link),
+  .sheet-workspace > :not(.sheet-device-message) { display: none; }
+  .sheet-workspace .sheet-device-message { display: grid; min-height: calc(100dvh - 5rem); place-items: center; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .constellation-cluster, .sheet-workspace .problem-row { transition: none; }
+}

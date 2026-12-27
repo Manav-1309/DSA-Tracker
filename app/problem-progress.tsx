@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { Button } from "@astryxdesign/core/Button";
 import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
 import { Switch } from "@astryxdesign/core/Switch";
@@ -22,7 +22,7 @@ export function ProblemProgress({ title, progress, draft, pending, noteSaved, on
   const noteTooLong = [...note].length > maxNoteLength;
   const isDirty = note !== progress.my_note;
   const hasNote = Boolean(progress.my_note);
-  const noteId = `note-${progress.problem_id}`;
+  const noteId = useId();
 
   return (
     <>

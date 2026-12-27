@@ -1,57 +1,51 @@
-import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 
 export const levels = ["Easy", "Medium", "Hard"] as const;
 export type Difficulty = typeof levels[number];
 
-export function SolvedWheel({ counts, revising, selected, onSelect }: {
+export function SolvedWheel({ counts, revising, onSelect }: {
   counts: { level: Difficulty; solved: number; total: number }[];
   revising: number;
-  selected: string;
   onSelect: (level: Difficulty) => void;
 }) {
-  const wheel = useRef<HTMLElement>(null);
-  const [pastWheel, setPastWheel] = useState(false);
   const total = counts.reduce((sum, row) => sum + row.total, 0);
   const solved = counts.reduce((sum, row) => sum + row.solved, 0);
-  useEffect(() => {
-    if (!wheel.current) return;
-    const observer = new IntersectionObserver(([entry]) => setPastWheel(
-      !entry.isIntersecting && entry.boundingClientRect.bottom <= 0,
-    ));
-    observer.observe(wheel.current);
-    return () => observer.disconnect();
-  }, []);
   const circumference = 2 * Math.PI * 84;
+
   return (
-    <>
-      {pastWheel && <div className="sticky-progress" aria-label="Overall progress">
-        <span>{solved} / {total} solved</span><progress value={solved} max={total} />
-      </div>}
-      <section ref={wheel} className="dashboard-card wheel-card" aria-label="Solved problems">
-        <div className="wheel">
+    <section className="galaxy-card galaxy-wheel-card" aria-labelledby="galaxy-wheel-title">
+      <h2 id="galaxy-wheel-title">Solved problems</h2>
+      <div className="galaxy-wheel-content">
+        <div className="galaxy-wheel">
+          <div className="galaxy-wheel-orbits" aria-hidden="true"><i /><i /></div>
           <svg viewBox="0 0 200 200" aria-hidden="true">
             {counts.map(({ level, solved, total: size }, index) => {
+              if (!size) return null;
               const preceding = counts.slice(0, index).reduce((sum, row) => sum + row.total, 0);
-              const length = Math.max(0, circumference * .75 * size / total - 7);
-              const angle = 135 + 270 * preceding / total;
-              return <g key={level} data-level={level} transform={`rotate(${angle} 100 100)`}
-                onClick={() => onSelect(level)}>
-                <circle className="wheel-track" cx="100" cy="100" r="84" strokeDasharray={`${length} ${circumference}`} />
-                {solved > 0 && <circle className="wheel-fill" cx="100" cy="100" r="84"
-                  strokeDasharray={`${length * solved / size} ${circumference}`} />}
+              const length = Math.max(0, circumference * size / total - 8);
+              const angle = -90 + 360 * preceding / total + 2.7;
+              return <g key={level} data-level={level} transform={`rotate(${angle} 100 100)`}>
+                <circle className="galaxy-wheel-track" cx="100" cy="100" r="84"
+                  strokeDasharray={`${length} ${circumference}`} />
+                <circle className="galaxy-wheel-fill" cx="100" cy="100" r="84"
+                  style={{ "--orbit-circumference": circumference, "--orbit-progress": length * solved / size } as CSSProperties}
+                  opacity={solved ? 1 : 0} />
               </g>;
             })}
           </svg>
-          <div className="wheel-label"><div><strong data-count={solved}>{solved}</strong><small> / {total}</small></div>
-            <span>✓ Solved</span><small>{revising} to revise</small>
+          <div className="galaxy-wheel-label">
+            <p><strong>{solved}</strong> / {total}</p>
+            <span>Solved</span>
+            <small>{revising} to revise</small>
           </div>
         </div>
-        <div className="wheel-levels">
+        <div className="galaxy-wheel-levels">
           {counts.map(({ level, solved, total }) => <button type="button" key={level} data-level={level}
-            aria-pressed={selected === level} aria-label={`Filter ${level}, ${solved} of ${total} solved`}
-            onClick={() => onSelect(level)}><span>{level}</span><strong><span data-count={solved}>{solved}</span> / {total}</strong></button>)}
+            aria-label={`Filter ${level}, ${solved} of ${total} solved`} onClick={() => onSelect(level)}>
+            <span>{level}</span><strong>{solved} / {total}</strong>
+          </button>)}
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }
