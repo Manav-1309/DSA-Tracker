@@ -13,10 +13,10 @@ export function TrackerMotion({ children }: { children: ReactNode }) {
     // cycle with this one when a wrapped callback runs during setup.
     media.add("(prefers-reduced-motion: no-preference)", (_context, contextSafe) => {
       if (!contextSafe) return;
-      function safe<T extends unknown[]>(callback: (...args: T) => void) {
+      const safe = <T extends unknown[]>(callback: (...args: T) => void) => {
         const wrapped = contextSafe(callback);
         return (...args: T) => { wrapped(...args); };
-      }
+      };
       const seen = new WeakSet<Element>();
       const numbers = new WeakMap<HTMLElement, number>();
       const observer = new IntersectionObserver(safe((entries: IntersectionObserverEntry[]) => {
