@@ -66,20 +66,66 @@ body {
   display: grid;
   place-items: center;
   min-height: 100dvh;
-  padding: var(--gutter);
+  padding: clamp(1.15rem, 4vw, 3rem);
+  position: relative;
+  overflow: clip;
+  --login-space: #0b0c1c;
+  --login-nebula: #292150;
+  --login-halo: #a38aff59;
+  --login-star: #b6c4ff82;
+  --login-star-faint: #919cf04f;
+  --login-gold: #efbf7440;
+  --login-cyan: #8fe7fc92;
+  --login-violet: #a998ff9b;
+  --login-glint: #f7d4968c;
+  --login-panel: #11152bef;
+  --login-border: #5c5880;
+  --login-muted: #b4bfdf;
+  --login-button: #242945;
+  --login-button-hover: #34395c;
+  --login-shadow: #08091ac7;
+  background:
+    radial-gradient(ellipse at 50% 50%, var(--login-gold), transparent 26vmin),
+    radial-gradient(ellipse at 54% 51%, var(--login-nebula), transparent 62%),
+    radial-gradient(1px 1px at 19px 34px, var(--login-star), transparent) 0 0 / 113px 127px,
+    radial-gradient(1px 1px at 72px 53px, var(--login-star-faint), transparent) 0 0 / 163px 149px,
+    radial-gradient(1px 1px at 43px 86px, var(--login-star), transparent) 0 0 / 233px 191px,
+    var(--login-space);
 }
+.login-galaxy-dust {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+.login-galaxy-dust i {
+  --dust-ink: var(--login-cyan);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+}
+.login-galaxy-dust i:nth-child(2) { --dust-ink: var(--login-violet); width: 2px; height: 2px; }
+.login-galaxy-dust i:nth-child(3) { --dust-ink: var(--login-glint); }
+.login-page .scene-login { opacity: 0.55; }
 .login-panel {
   display: grid;
   gap: 1rem;
   width: min(100%, 24rem);
-  padding: 2rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: clamp(1.3rem, 4vw, 2rem);
+  border: 1px solid var(--login-border);
+  border-radius: 1rem;
+  background: var(--login-panel);
+  box-shadow: 0 1rem 3rem var(--login-shadow), 0 0 4rem var(--login-halo);
   color: var(--ink);
 }
 .login-panel h1 { font-size: 1.5rem; font-weight: 680; text-wrap: balance; }
-.login-panel p { color: var(--muted); font-size: 0.875rem; }
+.login-panel p { color: var(--login-muted); font-size: 0.875rem; }
+.login-panel .login-google-button { background: var(--login-button); color: var(--ink); }
+.login-panel .login-google-button:hover { background: var(--login-button-hover); }
+.login-panel .login-google-button:focus-visible { outline-color: var(--brand-wordmark); }
 .login-panel p[role="alert"], .save-error { color: var(--error-ink); }
 .save-error { margin-bottom: 0.75rem; font-size: 0.875rem; }
 .workspace { padding-block: 2.5rem 3rem; }
@@ -93,6 +139,8 @@ body {
   overflow-wrap: break-word;
   min-width: 0;
 }
+/* Headings are focused after route switches so screen readers announce the new view. */
+.sheet-heading h1[tabindex="-1"]:focus { outline: none; }
 .sheet-heading p { color: var(--muted); margin-top: 0.5rem; font-size: 0.875rem; }
 .sheet-layout { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; }
 .topic-rail { align-self: start; min-width: 0; border-inline-end: 1px solid var(--line); padding-inline-end: 1rem; }

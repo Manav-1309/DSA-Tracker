@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Brand } from "../brand";
 import { createSupabaseServerClient } from "@/lib/supabase-server";
+import { LoginGalaxyDust } from "./galaxy-dust";
 import { GoogleButton } from "./google-button";
 import { SceneSlot } from "../scene-slot";
 
@@ -12,10 +13,11 @@ export default async function Login({ searchParams }: { searchParams: Promise<{ 
 
   return (
     <main className="login-page">
+      <LoginGalaxyDust />
       <SceneSlot mode="login" />
       <section className="login-panel" aria-labelledby="login-title">
         <h1 id="login-title"><Brand /></h1>
-        <p>Sign in to view and save your progress.</p>
+        <p>Practice data structures and algorithms, and save your progress as you go.</p>
         {error === "callback" && <p role="alert">Google sign-in didn’t finish. Try again.</p>}
         <GoogleButton />
       </section>

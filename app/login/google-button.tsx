@@ -32,7 +32,7 @@ export function GoogleButton() {
 
   return (
     <>
-      <Button label="Continue with Google" variant="secondary" width="100%"
+      <Button className="login-google-button" label="Continue with Google" variant="secondary" width="100%"
         icon={<FcGoogle aria-hidden="true" />} isLoading={pending} onClick={signIn} />
       {error && <p role="alert">Google sign-in couldn’t start. Try again.</p>}
     </>

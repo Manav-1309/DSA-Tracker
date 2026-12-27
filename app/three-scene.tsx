@@ -9,6 +9,7 @@ import type { ProgressByProblem } from "@/lib/progress";
 
 type Mode = "galaxy" | "ambient" | "login";
 const colors: Record<string, string> = { Easy: "#00B8A3", Medium: "#FFC01E", Hard: "#EF4743" };
+const loginColors = ["#91e9fc", "#b8a7fc", "#ffc524"];
 const fraction = (index: number, seed: number) => {
   const value = Math.sin(index * 17.137 + seed * 31.721) * 12753.73;
   return value - Math.floor(value);
@@ -57,7 +58,7 @@ function Nodes({ mode, problems, progress, reduced, onHover, onTopic }: {
       object.scale.setScalar(solved ? 1.45 : 1);
       object.updateMatrix();
       mesh.current!.setMatrixAt(index, object.matrix);
-      mesh.current!.setColorAt(index, new Color(problem ? colors[problem.difficulty] : "#6ee7a0").multiplyScalar(
+      mesh.current!.setColorAt(index, new Color(problem ? colors[problem.difficulty] : mode === "login" ? loginColors[index % loginColors.length] : "#6ee7a0").multiplyScalar(
         problem ? solved ? 1.5 : .32 : mode === "ambient" ? .38 : .85,
       ));
     });
@@ -93,7 +94,7 @@ function Nodes({ mode, problems, progress, reduced, onHover, onTopic }: {
       <sphereGeometry args={[mode === "ambient" ? .025 : .073, 8, 6]} /><meshBasicMaterial toneMapped={false} />
     </instancedMesh>
     {mode === "login" && points.slice(1).map((point, index) => <Line key={index}
-      points={[points[index], point]} color="#43745e" transparent opacity={.35} />)}
+      points={[points[index], point]} color="#8885ce" transparent opacity={.27} />)}
   </group>;
 }
 
