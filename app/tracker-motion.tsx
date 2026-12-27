@@ -13,9 +13,13 @@ export function TrackerMotion({ children }: { children: ReactNode }) {
     // cycle with this one when a wrapped callback runs during setup.
     media.add("(prefers-reduced-motion: no-preference)", (_context, contextSafe) => {
       if (!contextSafe) return;
+      function safe<T extends unknown[]>(callback: (...args: T) => void) {
+        const wrapped = contextSafe(callback);
+        return (...args: T) => { wrapped(...args); };
+      }
       const seen = new WeakSet<Element>();
       const numbers = new WeakMap<HTMLElement, number>();
-      const observer = new IntersectionObserver(contextSafe((entries: IntersectionObserverEntry[]) => {
+      const observer = new IntersectionObserver(safe((entries: IntersectionObserverEntry[]) => {
         for (const { target, isIntersecting } of entries) {
           if (!isIntersecting) continue;
           observer.unobserve(target);
@@ -29,7 +33,7 @@ export function TrackerMotion({ children }: { children: ReactNode }) {
           }
         }
       }), { threshold: .08 });
-      const scan = contextSafe(() => {
+      const scan = safe(() => {
         for (const element of root.querySelectorAll<HTMLElement>("[data-count]")) {
           const target = Number(element.dataset.count);
           const previous = numbers.get(element) ?? 0;
@@ -57,7 +61,7 @@ export function TrackerMotion({ children }: { children: ReactNode }) {
       scan();
       const mutations = new MutationObserver(scan);
       mutations.observe(root, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-count"] });
-      const tilt = contextSafe((event: PointerEvent) => {
+      const tilt = safe((event: PointerEvent) => {
         if (event.pointerType !== "mouse" || !matchMedia("(min-width: 701px)").matches) return;
         const card = (event.target as Element).closest(".dashboard-card");
         if (!card) return;
@@ -65,13 +69,13 @@ export function TrackerMotion({ children }: { children: ReactNode }) {
         gsap.to(card, { transformPerspective: 750, rotationX: (0.5 - (event.clientY - top) / height) * 5,
           rotationY: ((event.clientX - left) / width - 0.5) * 5, duration: .25, overwrite: true });
       });
-      const reset = contextSafe((event: PointerEvent) => {
+      const reset = safe((event: PointerEvent) => {
         const card = (event.target as Element).closest(".dashboard-card");
         if (card && (!(event.relatedTarget instanceof Node) || !card.contains(event.relatedTarget))) {
           gsap.to(card, { rotationX: 0, rotationY: 0, duration: .24, clearProps: "transform", overwrite: true });
         }
       });
-      const reveal = contextSafe((event: MouseEvent) => {
+      const reveal = safe((event: MouseEvent) => {
         const target = event.target as Element;
         const picker = target.closest(".picker button");
         const trigger = target.closest(".astryx-collapsible-trigger");
@@ -82,7 +86,7 @@ export function TrackerMotion({ children }: { children: ReactNode }) {
           if (panel) gsap.from(panel, { opacity: .2, clipPath: "inset(0 0 90% 0)", duration: .28, clearProps: "opacity,clipPath" });
         }
       });
-      const pop = contextSafe((event: Event) => {
+      const pop = safe((event: Event) => {
         const input = event.target;
         if (!(input instanceof HTMLInputElement) || input.type !== "checkbox" || !input.checked) return;
         const actions = input.closest(".problem-actions");
