@@ -1,0 +1,41 @@
+{
+  "name": "dsa-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test lib/activity.test.ts lib/problem-resources.test.ts",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.36",
+    "@astryxdesign/theme-neutral": "^0.7.36",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@gsap/react": "2.1.2",
+    "@react-three/drei": "10.7.6",
+    "@react-three/fiber": "9.3.0",
+    "@stylexjs/stylex": "^0.19.2",
+    "@supabase/ssr": "0.12.7",
+    "@supabase/supabase-js": "2.121.0",
+    "gsap": "3.13.0",
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-icons": "^5.7.0",
+    "three": "0.179.1"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.36",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.179.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
