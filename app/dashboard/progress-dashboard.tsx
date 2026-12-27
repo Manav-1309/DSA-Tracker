@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { FiArrowLeft, FiArrowUpRight } from "react-icons/fi";
 import { emptyProgress, type Progress, type ProgressByProblem, type ProgressChange } from "@/lib/progress";
+import { siteName } from "../brand";
 import { ActivityPanel, useActivityDate } from "../activity-panel";
 import { ProblemLinks, type Problem } from "../problem-links";
 import { ProblemProgress } from "../problem-progress";
@@ -67,7 +68,7 @@ type DashboardProps = {
 export function ProgressDashboard(props: DashboardProps) {
   const device = useSyncExternalStore(subscribeDevice, getDevice, () => "pending");
   if (device === "restricted") {
-    return <p className="galaxy-device-message">Open DSA Tracker on a laptop or desktop</p>;
+    return <p className="galaxy-device-message">Open {siteName} on a laptop or desktop</p>;
   }
   if (device === "pending") return null;
   return <Dashboard {...props} reduced={device === "reduced"} />;

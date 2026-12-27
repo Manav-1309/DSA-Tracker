@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "@fontsource-variable/inter";
+import { siteName } from "./brand";
 import { Providers } from "./providers";
 
 export const metadata: Metadata = {
-  title: "DSA Tracker",
+  title: siteName,
   description: "Browse and filter your DSA problem sheet.",
 };
 

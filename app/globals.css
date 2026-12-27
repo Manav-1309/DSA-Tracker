@@ -21,6 +21,7 @@
   --accent: #6ee7a0;
   --accent-surface: #17291f;
   --error-ink: #ffc0bb;
+  --brand-wordmark: #91e9fc;
   --sheet-font: "Inter Variable", system-ui, sans-serif;
   --measure: 80rem;
   --radius: 0.625rem;
@@ -50,10 +51,11 @@ body {
   padding-inline: var(--gutter);
 }
 .masthead-inner { display: flex; align-items: center; gap: 0.75rem; min-height: 4rem; }
-.brand-lockup, .brand-symbol { display: block; height: auto; }
-.tracker-brand .brand-lockup { width: 11.25rem; }
-.tracker-brand .brand-symbol { display: none; width: 2rem; }
-.login-panel .brand-lockup { width: min(100%, 15.625rem); }
+.brand-lockup { display: inline-flex; align-items: center; gap: 0.65em; }
+.brand-symbol { display: block; width: 2.25em; height: auto; }
+.brand-name { color: var(--brand-wordmark); font-weight: 750; letter-spacing: -0.035em; }
+.tracker-brand .brand-lockup { font-size: 1.25rem; }
+.login-panel .brand-lockup { font-size: 2rem; }
 .tracker-brand, .tracker-nav, .tracker-nav-link { display: flex; align-items: center; gap: .5rem; }
 .tracker-brand { flex-shrink: 0; }
 .tracker-nav { margin-inline-start: auto; }
@@ -385,8 +387,7 @@ body {
 }
 @media (max-width: 360px) {
   .tracker-nav { gap: .15rem; }
-  .tracker-brand .brand-lockup { display: none; }
-  .tracker-brand .brand-symbol { display: block; }
+  .tracker-brand .brand-name { display: none; }
   .problem-actions { grid-template-columns: 4.3rem 6.35rem; }
 }
 @media (prefers-reduced-motion: reduce) { .meter-face::before { transition: none; } }

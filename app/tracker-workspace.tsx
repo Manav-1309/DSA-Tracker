@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Button } from "@astryxdesign/core/Button";
 import type { Progress, ProgressByProblem } from "@/lib/progress";
+import { siteName } from "./brand";
 import { ProgressDashboard } from "./dashboard/progress-dashboard";
 import type { Problem } from "./problem-links";
 import { ProblemSheet } from "./problem-sheet";
@@ -48,7 +49,7 @@ export function TrackerWorkspace({ userId, problems, initialProgress, children }
     <>
       <TrackerHeader dashboard={dashboard} navigate={navigate} />
       <main className={dashboard ? "workspace galaxy-workspace" : "workspace sheet-workspace"} id="tracker-main">
-        {!dashboard && <p className="sheet-device-message">Open DSA Tracker on a laptop or desktop</p>}
+        {!dashboard && <p className="sheet-device-message">Open {siteName} on a laptop or desktop</p>}
         <header className="sheet-heading">
           <h1 ref={heading} tabIndex={-1}>{dashboard ? "Your galaxy" : "Problem sheet"}</h1>
           <p>{dashboard ? "Each star is a problem. Solving it lights up." :

@@ -1,4 +1,4 @@
-# DSA Tracker
+# Constella
 
 A personal problem sheet with Google sign-in, per-account progress, notes, and activity.
 
